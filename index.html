@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asignación de Grados — Códigos QR</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="admin-view" class="admin-shell" hidden>
+      <header class="site-header">
+        <div>
+          <p class="eyebrow">Escuela · Inicio de Ciclo Lectivo</p>
+          <h1>Códigos QR por Docente</h1>
+          <p class="lead">
+            Cada docente tiene un código QR único. Al escanearlo con el celular, verá el grado o sala que le toca y su equipo.
+          </p>
+        </div>
+        <button id="print-btn" type="button" class="btn btn-primary btn-lg">
+          Imprimir todas las tarjetas
+        </button>
+      </header>
+
+      <section class="toolbar" aria-label="Configuración y filtros">
+        <div id="file-warning" class="warning-banner" hidden>
+          <strong>Modo archivo local:</strong> Para que los celulares puedan abrir el QR al escanearlo, subí esta carpeta a un hosting gratuito (como Netlify Drop o GitHub Pages) o servila en tu red Wi-Fi, y pegá esa URL abajo.
+        </div>
+
+        <div class="toolbar-row">
+          <div class="field field-grow">
+            <label for="base-url-input">URL base del sitio (se incluye dentro de cada QR)</label>
+            <div class="input-group">
+              <input
+                id="base-url-input"
+                type="url"
+                placeholder="https://tu-escuela.netlify.app/"
+                autocomplete="off"
+              />
+              <button id="reset-url-btn" type="button" class="btn btn-secondary">
+                Usar actual
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-row toolbar-filters">
+          <div class="field field-grow">
+            <label for="search-input">Buscar docente o grado</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Ej: Stella, 4to, Sala 5..."
+            />
+          </div>
+
+          <div class="field">
+            <label for="grade-filter">Filtrar por grado</label>
+            <select id="grade-filter">
+              <option value="all">Todos los grados</option>
+            </select>
+          </div>
+
+          <label class="toggle-field">
+            <input id="surprise-toggle" type="checkbox" checked />
+            <span>Modo sorpresa (ocultar grado en la tarjeta)</span>
+          </label>
+        </div>
+
+        <p id="teacher-count" class="count-badge" aria-live="polite"></p>
+      </section>
+
+      <section id="qr-grid" class="qr-grid" aria-label="Tarjetas QR de docentes"></section>
+    </main>
+
+    <main id="reveal-view" class="reveal-shell" hidden></main>
+
+    <script src="vendor/qrcode.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
