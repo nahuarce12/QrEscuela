@@ -121,7 +121,6 @@
             <p class="reveal-assignment-level">${escapeHtml(assignment.level)} · ${escapeHtml(assignment.shift)}</p>
             <div class="reveal-grade-box">
               <span class="reveal-grade">${escapeHtml(assignment.grade)}</span>
-              <span class="reveal-shift">${escapeHtml(assignment.shift)}</span>
             </div>
             ${teammatesHtml}
           </section>

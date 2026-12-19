@@ -29,29 +29,12 @@ window.TEACHERS_DATA = [
 
   // 1ero
   {
-    id: 'roxana-leuful',
+    id: 'roxana-leuful-manana',
     name: 'Roxana Leuful',
-    assignments: [
-      {
-        grade: '1er Grado',
-        shortGrade: '1ero',
-        level: 'Primaria',
-        shift: 'Turno Mañana',
-        color: '#3d8b7d',
-        accentBg: '#edf6f4',
-      },
-      {
-        grade: '4to Grado',
-        shortGrade: '4to',
-        level: 'Primaria',
-        shift: 'Turno Tarde',
-        color: '#d97706',
-        accentBg: '#fef6e8',
-      },
-    ],
-    grade: '1er Grado / 4to Grado',
+    grade: '1er Grado',
+    shortGrade: '1ero',
     level: 'Primaria',
-    shift: 'Turno Mañana y Tarde',
+    shift: 'Turno Mañana',
     color: '#3d8b7d',
     accentBg: '#edf6f4',
   },
@@ -230,7 +213,7 @@ window.TEACHERS_DATA = [
   },
 
   // =========================================================================
-  // TURNO TARDE (14 docentes únicas + Roxana Leuful con ambos turnos)
+  // TURNO TARDE (15 QRs)
   // =========================================================================
 
   // Nivel Inicial
@@ -323,6 +306,16 @@ window.TEACHERS_DATA = [
   {
     id: 'hevia-ulloa-stefania',
     name: 'Hevia Ulloa Stefania',
+    grade: '4to Grado',
+    shortGrade: '4to',
+    level: 'Primaria',
+    shift: 'Turno Tarde',
+    color: '#d97706',
+    accentBg: '#fef6e8',
+  },
+  {
+    id: 'roxana-leuful-tarde',
+    name: 'Roxana Leuful',
     grade: '4to Grado',
     shortGrade: '4to',
     level: 'Primaria',

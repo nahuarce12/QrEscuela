@@ -411,14 +411,6 @@ select:focus {
   line-height: 1.1;
 }
 
-.reveal-shift {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
 .reveal-team {
   margin-top: 1.5rem;
   padding-top: 1.25rem;
