@@ -259,6 +259,15 @@ select:focus {
   line-height: 1.25;
 }
 
+.qr-shift-label {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
 .qr-grade-label {
   margin: 0.25rem 0 0;
   display: inline-block;
@@ -364,11 +373,34 @@ select:focus {
   font-size: 1rem;
 }
 
+.reveal-assignments-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.reveal-assignment + .reveal-assignment {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.reveal-assignment-level {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--grade-color, var(--primary));
+}
+
 .reveal-grade-box {
   background: var(--grade-accent, var(--surface-muted));
   border: 2px solid var(--grade-color, var(--primary));
   border-radius: 18px;
   padding: 1.15rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .reveal-grade {
@@ -376,6 +408,15 @@ select:focus {
   font-weight: 800;
   color: var(--grade-color, var(--primary));
   letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.reveal-shift {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .reveal-team {

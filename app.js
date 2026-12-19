@@ -45,6 +45,25 @@
   }
 
   /**
+   * Returns the list of { grade, level, shift, color, accentBg } assignments for a teacher.
+   */
+  function getAssignments(teacher) {
+    if (Array.isArray(teacher.assignments) && teacher.assignments.length > 0) {
+      return teacher.assignments;
+    }
+    return [
+      {
+        grade: teacher.grade,
+        shortGrade: teacher.shortGrade,
+        level: teacher.level,
+        shift: teacher.shift,
+        color: teacher.color,
+        accentBg: teacher.accentBg,
+      },
+    ];
+  }
+
+  /**
    * Renders the teacher's mobile reveal screen when scanning a QR code.
    */
   function renderRevealView(id) {
@@ -67,25 +86,54 @@
     }
 
     const displayName = teacher.displayLabel || teacher.name;
-    const teammates = teachers.filter(
-      (item) => item.grade === teacher.grade && item.id !== teacher.id
-    );
+    const assignments = getAssignments(teacher);
 
-    const teammatesHtml =
-      teammates.length > 0
-        ? `
-          <div class="reveal-team">
-            <p class="reveal-team-label">Tu equipo de ${escapeHtml(teacher.grade)}</p>
-            <ul class="reveal-team-list">
-              ${teammates
-                .map((mate) => `<li>${escapeHtml(mate.displayLabel || mate.name)}</li>`)
-                .join('')}
-            </ul>
-          </div>
-        `
-        : '';
+    const assignmentsHtml = assignments
+      .map((assignment) => {
+        const teammates = teachers.filter(
+          (item) =>
+            item.id !== teacher.id &&
+            getAssignments(item).some(
+              (other) =>
+                other.grade === assignment.grade && other.shift === assignment.shift
+            )
+        );
 
-    document.title = `${displayName} — ${teacher.grade}`;
+        const teammatesHtml =
+          teammates.length > 0
+            ? `
+              <div class="reveal-team">
+                <p class="reveal-team-label">Tu equipo de ${escapeHtml(assignment.grade)} (${escapeHtml(assignment.shift)})</p>
+                <ul class="reveal-team-list">
+                  ${teammates
+                    .map((mate) => `<li>${escapeHtml(mate.displayLabel || mate.name)}</li>`)
+                    .join('')}
+                </ul>
+              </div>
+            `
+            : '';
+
+        return `
+          <section
+            class="reveal-assignment"
+            style="--grade-color: ${assignment.color}; --grade-accent: ${assignment.accentBg};"
+          >
+            <p class="reveal-assignment-level">${escapeHtml(assignment.level)} · ${escapeHtml(assignment.shift)}</p>
+            <div class="reveal-grade-box">
+              <span class="reveal-grade">${escapeHtml(assignment.grade)}</span>
+              <span class="reveal-shift">${escapeHtml(assignment.shift)}</span>
+            </div>
+            ${teammatesHtml}
+          </section>
+        `;
+      })
+      .join('');
+
+    const titleGrades = assignments.map((a) => `${a.grade} (${a.shift})`).join(' · ');
+    const subtitleText =
+      assignments.length > 1 ? 'Este año tenés dos turnos asignados:' : 'Este año te toca:';
+
+    document.title = `${displayName} — ${titleGrades}`;
 
     revealView.innerHTML = `
       <article
@@ -93,13 +141,11 @@
         style="--grade-color: ${teacher.color}; --grade-accent: ${teacher.accentBg};"
       >
         <div class="reveal-badge-icon" aria-hidden="true">🎓</div>
-        <p class="reveal-eyebrow">${escapeHtml(teacher.level)}</p>
         <h1 class="reveal-name">¡Hola, ${escapeHtml(displayName)}!</h1>
-        <p class="reveal-subtitle">Este año te toca:</p>
-        <div class="reveal-grade-box">
-          <span class="reveal-grade">${escapeHtml(teacher.grade)}</span>
+        <p class="reveal-subtitle">${subtitleText}</p>
+        <div class="reveal-assignments-list">
+          ${assignmentsHtml}
         </div>
-        ${teammatesHtml}
         <p class="reveal-wish">¡Te deseamos un excelente ciclo lectivo!</p>
       </article>
     `;
@@ -116,6 +162,7 @@
     const resetUrlBtn = document.getElementById('reset-url-btn');
     const fileProtocolWarning = document.getElementById('file-warning');
     const searchInput = document.getElementById('search-input');
+    const shiftFilter = document.getElementById('shift-filter');
     const gradeFilter = document.getElementById('grade-filter');
     const surpriseToggle = document.getElementById('surprise-toggle');
     const printBtn = document.getElementById('print-btn');
@@ -137,16 +184,26 @@
     function updateCards() {
       const currentBaseUrl = baseUrlInput.value.trim() || getDefaultBaseUrl();
       const query = searchInput.value.trim().toLowerCase();
+      const selectedShift = shiftFilter.value;
       const selectedGrade = gradeFilter.value;
       const surpriseMode = surpriseToggle.checked;
 
       qrGrid.classList.toggle('is-surprise-mode', surpriseMode);
 
       const filtered = teachers.filter((teacher) => {
-        const matchesGrade = selectedGrade === 'all' || teacher.grade === selectedGrade;
-        const searchable = `${teacher.name} ${teacher.displayLabel || ''} ${teacher.grade}`.toLowerCase();
+        const assignments = getAssignments(teacher);
+        const matchesShift =
+          selectedShift === 'all' ||
+          assignments.some((assignment) => assignment.shift === selectedShift);
+        const matchesGrade =
+          selectedGrade === 'all' ||
+          assignments.some((assignment) => assignment.grade === selectedGrade);
+        const assignmentText = assignments
+          .map((a) => `${a.grade} ${a.shift} ${a.level}`)
+          .join(' ');
+        const searchable = `${teacher.name} ${teacher.displayLabel || ''} ${assignmentText}`.toLowerCase();
         const matchesQuery = !query || searchable.includes(query);
-        return matchesGrade && matchesQuery;
+        return matchesShift && matchesGrade && matchesQuery;
       });
 
       countBadge.textContent = `${filtered.length} de ${teachers.length} docentes`;
@@ -176,6 +233,7 @@
           </div>
           <hgroup class="qr-header">
             <h3>${escapeHtml(displayName)}</h3>
+            <p class="qr-shift-label">${escapeHtml(teacher.shift)}</p>
             <p class="qr-grade-label">${escapeHtml(teacher.grade)} · ${escapeHtml(teacher.level)}</p>
           </hgroup>
           <p class="qr-hint">Escaneá este QR para descubrir tu grado</p>
@@ -226,6 +284,7 @@
     });
 
     searchInput.addEventListener('input', updateCards);
+    shiftFilter.addEventListener('change', updateCards);
     gradeFilter.addEventListener('change', updateCards);
 
     surpriseToggle.addEventListener('change', () => {
@@ -243,12 +302,14 @@
   function populateGradeFilter(selectEl) {
     const seen = new Set();
     for (const teacher of teachers) {
-      if (!seen.has(teacher.grade)) {
-        seen.add(teacher.grade);
-        const option = document.createElement('option');
-        option.value = teacher.grade;
-        option.textContent = `${teacher.grade} (${teacher.level})`;
-        selectEl.appendChild(option);
+      for (const assignment of getAssignments(teacher)) {
+        if (!seen.has(assignment.grade)) {
+          seen.add(assignment.grade);
+          const option = document.createElement('option');
+          option.value = assignment.grade;
+          option.textContent = `${assignment.grade} (${assignment.level})`;
+          selectEl.appendChild(option);
+        }
       }
     }
   }
