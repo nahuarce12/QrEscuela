@@ -312,13 +312,49 @@ select:focus {
 /* ---------- Teacher Reveal Screen ---------- */
 
 .reveal-shell {
+  position: relative;
   min-height: 100dvh;
   display: grid;
   place-items: center;
   padding: 1.5rem 1rem;
+  overflow: hidden;
+}
+
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.confetti-piece {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  border-radius: 2px;
+  background-color: var(--c-color, #f59e0b);
+  opacity: 0;
+  animation: confettiBurst var(--c-dur, 1.4s) cubic-bezier(0.16, 0.84, 0.36, 1) var(--c-delay, 0s) forwards;
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--c-tx)), calc(-50% + var(--c-ty) + 210px)) scale(1) rotate(var(--c-rot));
+  }
 }
 
 .reveal-card {
+  position: relative;
+  z-index: 10;
   width: min(100%, 440px);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -328,6 +364,172 @@ select:focus {
   text-align: center;
   box-shadow: 0 20px 50px rgba(31, 41, 55, 0.12);
   animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.reveal-cover.is-opening {
+  opacity: 0;
+  transform: scale(0.9) translateY(-10px);
+}
+
+.reveal-gift-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+}
+
+.reveal-gift-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--grade-accent, var(--surface-muted));
+  border: 2px solid color-mix(in srgb, var(--grade-color, var(--primary)) 25%, transparent);
+  display: grid;
+  place-items: center;
+  font-size: 2.85rem;
+  box-shadow: 0 12px 26px rgba(31, 41, 55, 0.08);
+  animation: giftBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-7px) rotate(-5deg) scale(1.04);
+  }
+  35% {
+    transform: translateY(-3px) rotate(5deg) scale(1.04);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.reveal-sparkle {
+  position: absolute;
+  font-size: 1.1rem;
+  pointer-events: none;
+  animation: sparkleFloat 2s ease-in-out infinite;
+}
+
+.reveal-sparkle--1 {
+  top: 4px;
+  right: 8px;
+  animation-delay: 0s;
+}
+
+.reveal-sparkle--2 {
+  bottom: 10px;
+  left: 4px;
+  animation-delay: 0.6s;
+}
+
+.reveal-sparkle--3 {
+  top: 18px;
+  left: 10px;
+  font-size: 0.9rem;
+  animation-delay: 1.1s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-5px);
+  }
+}
+
+.btn-reveal {
+  margin-top: 1.35rem;
+  min-height: 52px;
+  padding: 0.8rem 1.65rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--grade-color, var(--primary));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--grade-color, var(--primary)) 35%, transparent);
+  animation: btnPulse 2.4s ease-in-out infinite;
+}
+
+.btn-reveal:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+@keyframes btnPulse {
+  0%, 100% {
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--grade-color, var(--primary)) 32%, transparent);
+  }
+  50% {
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--grade-color, var(--primary)) 50%, transparent);
+  }
+}
+
+.reveal-card.is-revealed .reveal-content {
+  animation: surpriseReveal 0.55s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+.reveal-card.is-revealed .reveal-grade-box {
+  animation: gradeGlow 0.9s ease-out 0.15s both;
+}
+
+.reveal-card.is-revealed .reveal-team {
+  animation: fadeSlideUp 0.45s ease-out 0.25s both;
+}
+
+.reveal-card.is-revealed .reveal-wish {
+  animation: fadeSlideUp 0.45s ease-out 0.35s both;
+}
+
+@keyframes surpriseReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gradeGlow {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--grade-color, var(--primary)) 45%, transparent);
+  }
+  60% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--grade-color, var(--primary)) 0%, transparent);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes popIn {
@@ -460,8 +662,17 @@ select:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-card {
-    animation: none;
+  .reveal-card,
+  .reveal-gift-icon,
+  .reveal-sparkle,
+  .btn-reveal,
+  .reveal-card.is-revealed .reveal-content,
+  .reveal-card.is-revealed .reveal-grade-box,
+  .reveal-card.is-revealed .reveal-team,
+  .reveal-card.is-revealed .reveal-wish,
+  .confetti-piece {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
