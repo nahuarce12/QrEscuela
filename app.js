@@ -331,7 +331,6 @@
             <p class="qr-shift-label">${escapeHtml(teacher.shift)}</p>
             <p class="qr-grade-label">${escapeHtml(teacher.grade)} · ${escapeHtml(teacher.level)}</p>
           </hgroup>
-          <p class="qr-hint">Escaneá este QR para descubrir tu grado</p>
           <footer class="qr-actions">
             <a class="btn btn-secondary" href="?t=${encodeURIComponent(teacher.id)}" target="_blank" rel="noopener">
               Probar
