@@ -680,17 +680,21 @@ select:focus {
 
 @media print {
   @page {
-    size: A4;
-    margin: 10mm;
+    size: A4 portrait;
+    margin: 8mm;
   }
 
+  html,
   body {
     background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .admin-shell {
     max-width: none;
     padding: 0;
+    margin: 0;
   }
 
   .site-header,
@@ -700,24 +704,58 @@ select:focus {
   }
 
   .qr-grid {
+    display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10mm;
+    grid-auto-rows: 86mm;
+    gap: 6mm;
+    width: 100%;
   }
 
   .qr-card {
+    box-sizing: border-box;
+    height: 86mm;
     box-shadow: none;
-    border: 1.5px dashed #94a3b8;
-    border-top: 4px solid var(--grade-color, var(--primary));
-    border-radius: 10px;
-    padding: 0.75rem;
+    border: 1px dashed #94a3b8;
+    border-top: 3.5px solid var(--grade-color, var(--primary));
+    border-radius: 3mm;
+    padding: 4.5mm 3.5mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5mm;
+    overflow: hidden;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
   .qr-svg-wrap {
-    width: 135px;
-    height: 135px;
+    width: 44mm;
+    height: 44mm;
+    flex: 0 0 auto;
     border: none;
     padding: 0;
+  }
+
+  .qr-header h3 {
+    font-size: 11pt;
+    line-height: 1.15;
+  }
+
+  .qr-shift-label {
+    margin-top: 1mm;
+    font-size: 7.5pt;
+    letter-spacing: 0.04em;
+  }
+
+  .qr-grade-label {
+    margin-top: 1mm;
+    font-size: 7.5pt;
+    padding: 0.6mm 2.5mm;
+  }
+
+  .qr-hint {
+    font-size: 8pt;
+    line-height: 1.2;
   }
 }
