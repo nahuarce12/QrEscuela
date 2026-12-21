@@ -378,4 +378,36 @@ window.TEACHERS_DATA = [
     color: '#db2777',
     accentBg: '#fdf0f6',
   },
+
+  // 7mo
+  {
+    id: 'cristian-fanary',
+    name: 'Cristian Fanary',
+    grade: '7mo Grado',
+    shortGrade: '7mo',
+    level: 'Primaria',
+    shift: 'Turno Tarde',
+    color: '#2563eb',
+    accentBg: '#eef3fe',
+  },
+  {
+    id: 'natalia-meza',
+    name: 'Natalia Meza',
+    grade: '7mo Grado',
+    shortGrade: '7mo',
+    level: 'Primaria',
+    shift: 'Turno Tarde',
+    color: '#2563eb',
+    accentBg: '#eef3fe',
+  },
+  {
+    id: 'belkis-escobar',
+    name: 'Belkis Escobar',
+    grade: '7mo Grado',
+    shortGrade: '7mo',
+    level: 'Primaria',
+    shift: 'Turno Tarde',
+    color: '#2563eb',
+    accentBg: '#eef3fe',
+  },
 ];
